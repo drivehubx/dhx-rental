@@ -34,6 +34,7 @@ const C = {
 
 const fRM = n => `RM ${Number(n||0).toFixed(2)}`;
 const fDate = d => d ? new Date(d).toLocaleDateString("en-MY",{day:"numeric",month:"short",year:"numeric"}) : "—";
+const waVehicleLink = v => `https://wa.me/?text=${encodeURIComponent(`🚗 ${v.make} ${v.model} ${v.year}\nPlate: ${v.plate_number}\nColor: ${v.color}\nMonthly Rate: ${fRM(v.monthly_rate)}\nStatus: ${v.status}`)}`;
 const daysUntil = d => d ? Math.ceil((new Date(d)-new Date())/86400000) : null;
 const sColor = s => ({available:C.green,rented:C.blue,maintenance:C.yellow,inactive:C.muted,active:C.green,suspended:C.red,completed:C.muted,pending:C.yellow,paid:C.green,overdue:C.red}[s]||C.muted);
 
@@ -261,7 +262,7 @@ function App() {
             <div style={{display:"flex",flexDirection:"column",gap:10}}>
               {vehicles.length===0&&<div style={{background:C.card,border:`1px solid ${C.border}`,borderRadius:12,padding:40,textAlign:"center",color:C.muted,fontSize:13}}>No vehicles yet. Add your first car!</div>}
               {vehicles.map(v=>(
-                <div key={v.id} style={{background:C.card,border:`1px solid ${C.border}`,borderRadius:12,padding:18,display:"grid",gridTemplateColumns:"1.5fr 1fr 1fr 1fr auto",gap:14,alignItems:"center"}}>
+                <div key={v.id} style={{background:C.card,border:`1px solid ${C.border}`,borderRadius:12,padding:18,display:"grid",gridTemplateColumns:"1.5fr 1fr 1fr 1fr auto auto",gap:14,alignItems:"center"}}>
                   <div>
                     <div style={{fontSize:14,fontWeight:700,color:C.text}}>{v.plate_number}</div>
                     <div style={{fontSize:12,color:C.muted}}>{v.make} {v.model} {v.year} · {v.color}</div>
@@ -279,6 +280,7 @@ function App() {
                     <div style={{fontSize:12,color:daysUntil(v.road_tax_expiry)<=30?C.yellow:C.text}}>{fDate(v.road_tax_expiry)}</div>
                   </div>
                   <Badge label={v.status} color={sColor(v.status)}/>
+                  <a href={waVehicleLink(v)} target="_blank" rel="noopener noreferrer" style={{background:"#25D366",border:"none",borderRadius:8,padding:"7px 12px",color:"#000",fontSize:12,fontWeight:700,textDecoration:"none",whiteSpace:"nowrap"}}>💬 Share</a>
                 </div>
               ))}
             </div>
